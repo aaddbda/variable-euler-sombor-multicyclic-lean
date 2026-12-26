@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this formal proof, code, or manuscript, please cite it as below."
+title: "The minimum variable Euler–Sombor index of bicyclic and sparse multicyclic graphs"
+version: 1.0.0
+date-released: 2026-12-26
+license: Apache-2.0
+repository-code: "https://github.com/aaddbda/variable-euler-sombor-multicyclic-lean"
+url: "https://hal.science/hal-05922443v1"
+identifiers:
+  - type: url
+    value: "https://hal.science/hal-05922443v1"
+    description: "HAL preprint (CC BY 4.0)"
+authors:
+  - family-names: Ke
+    given-names: Wangchaohong
+    affiliation: "School of Chemistry and Molecular Engineering, East China University of Science and Technology, Shanghai 200237, China"
+    email: kewangchaohong@gmail.com
+    orcid: "https://orcid.org/0009-0005-2875-719X"
+keywords:
+  - variable Euler-Sombor index
+  - cyclomatic number
+  - degree cut
+  - chemical graph
+  - Lean 4
