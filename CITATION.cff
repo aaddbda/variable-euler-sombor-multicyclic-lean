@@ -5,6 +5,7 @@ version: 1.0.0
 date-released: 2026-12-26
 license: Apache-2.0
 repository-code: "https://github.com/aaddbda/variable-euler-sombor-multicyclic-lean"
+doi: 10.5281/zenodo.25651097
 url: "https://hal.science/hal-05922443v1"
 identifiers:
   - type: url
