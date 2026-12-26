@@ -1,0 +1,435 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{124E5B}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newcommand{\EU}{\mathrm{EU}}
+\newcommand{\wt}{w}
+\newcommand{\pp}{p}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\hypersetup{pdftitle={The minimum variable Euler--Sombor index of bicyclic and sparse multicyclic graphs},pdfauthor={Wangchaohong Ke}}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}
+{\Large\bfseries The minimum variable Euler--Sombor index\\[4pt]
+of bicyclic and sparse multicyclic graphs}\\[9pt]
+{\large Wangchaohong Ke}\\[4pt]
+{\small School of Chemistry and Molecular Engineering, East China University of\\
+Science and Technology, 130 Meilong Road, Shanghai 200237, China\\[2pt]
+\href{mailto:kewangchaohong@gmail.com}{kewangchaohong@gmail.com}\quad
+\href{https://orcid.org/0009-0005-2875-719X}{ORCID 0009-0005-2875-719X}}
+\end{center}
+
+\begin{abstract}
+We determine the minimum variable Euler--Sombor index and all equality
+cases for connected simple graphs of cyclomatic number $k\ge2$ and order
+$n\ge\max\{4,2k-2\}$ throughout $\lambda\ge-2$. There is no degree bound.
+This answers the negative-parameter question of Eliasi in this range.
+For $\lambda>-2$ all minimizing degrees are two or three. Within this degree class, the two sides of $\lambda=2$ select the
+smallest and largest feasible counts of edges joining unlike degrees,
+respectively.
+The proof above two controls vertices of arbitrary degree by two positive
+cubic polynomials. Under a chemical degree bound, prescribing two cycles
+meeting at one vertex gives a further transition at $-142/73$.
+The lower bounds and equality characterizations of Theorems~\ref{main}
+and~\ref{right} are independently machine-checked directly on
+\texttt{SimpleGraph} in Lean~4.36.0 ($112$ public declarations, standard
+axioms only).
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Variable Euler--Sombor index, cyclomatic
+number, degree cut, chemical graph.}
+
+\section{The minimum below and at the threshold}
+Let $G$ be finite, simple and connected, with $n$ vertices, degrees $d_v$
+and cyclomatic number $k=|E|-n+1$. Throughout the main results
+$k\ge2$ and $n\ge\max\{4,2k-2\}$. For $t=\sqrt{\lambda+2}$ put
+\[
+ w_{ij}=\sqrt{(i-j)^2+ij t^2},\qquad
+ \EU_\lambda(G)=\sum_{uv\in E}w_{d_ud_v},\qquad p_{ij}=w_{ij}-(i+j)t/2 .
+\]
+Write $p=p_{23}=\sqrt{1+6t^2}-5t/2$. Let $H=\{v:d_v\ge3\}$,
+$a$ be the number of leaves and $c=|\partial H|$ the number of edges
+with exactly one endpoint in $H$. We use $n_i$ for the number of vertices
+of degree $i$ and $m_{ij}$ for the number of unordered edges of type $ij$.
+
+\begin{theorem}\label{main}
+For $-2\le\lambda\le2$ the minimum is
+\[
+             \boxed{\ (2n+5(k-1))t + C p\ }\qquad
+ C=\begin{cases}
+ 4& k=2,\ n\ge4,\\
+ 2& k\ge3,\ n>2k-2,\\
+ 0& k\ge3,\ n=2k-2 .
+ \end{cases}
+\]
+For $-2<\lambda<2$ equality holds exactly for graphs with degrees in
+$\{2,3\}$ and $c=C$. At $\lambda=2$ the degree condition alone suffices and
+is necessary. At $\lambda=-2$, if $C>0$, equality holds exactly when
+$\Delta\le3$ and $a+c=C$. If $C=0$, the minimizers are cubic throughout.
+\end{theorem}
+
+
+\paragraph{What changes above two?}
+The sign of $p$ reverses. Theorem~\ref{right} shows that the same formula
+continues to hold with $C$ replaced by
+$\min\{6(k-1),2n-4(k-1)\}$.
+For instance, take $k=3$ and $n=7$. Inserting three new vertices on
+one edge of $K_4$ gives $c=2$. Subdividing three different edges once
+each gives $c=6$. The two index values are $24t+2p$ and $24t+6p$.
+The first is smaller for $-2\le\lambda<2$, the second for $\lambda>2$,
+and both equal $48$ at $\lambda=2$.
+
+\newpage
+\section{Context and proof by two degree cuts}
+Gutman, Furtula and Oz~\cite{ellipse} studied the elliptic Sombor index.
+Gutman~\cite{original} introduced the Euler--Sombor index ($\lambda=1$),
+also investigated by Tang, Li and Deng~\cite{tang}.
+Gutman et al.~\cite{gutman} defined the variable version.
+At $\lambda=1$ the literature includes unicyclic and bicyclic extrema
+\cite{su}, chemical graphs \cite{khanra}, tricyclic graphs \cite{tri,opt}
+and bicyclic maxima with a fixed matching number \cite{fang}.
+
+Liu et al.~\cite{liu} give a criterion for minimum bond incident degree
+indices of $k$-cyclic graphs. Eliasi~\cite[Theorems 2 and 3]{eliasi} treats
+$0\le\lambda<2$ for bicyclic graphs and for $k\ge3$ with $n\ge5(k-1)$,
+and asks in Section~5 about $-2\le\lambda<0$. Theorem~\ref{main} covers
+all bicyclic orders and extends down to $n=2k-2$ for $k\ge3$.
+Theorem~\ref{right} treats $\lambda>2$. A companion study~\cite{ke}
+concerns chemical trees and unicyclic graphs. Neither of our two
+unrestricted theorems uses that study.
+
+\subsection*{The lower bound}
+The excess in the sum of squares is particularly simple. Write
+$D=\sum_v (d_v-2)(d_v-3)/2$. This is a nonnegative integer and vanishes
+exactly for degrees in $\{2,3\}$. By the degree sum,
+\begin{equation}\label{split}
+ \EU_\lambda=(2n+5(k-1)+D)t+\sum_{uv\in E}p_{d_ud_v}.
+\end{equation}
+
+\begin{lemma}\label{edge}
+For $0\le t\le2$, all $p_{ij}$ are nonnegative. If $1\le i<j$ are integers
+and $i\le2$, then $p_{ij}\ge(j-i)p$.
+\end{lemma}
+\begin{proof}
+The difference of the squares of $w_{ij}$ and $(i+j)t/2$ is
+$(j-i)^2(1-t^2/4)$. For $d=j-i$ we also have
+\[
+ w_{ij}^2-\big((i+j)t/2+dp\big)^2
+   =\big(5d-i-j\big)dtp\ge0,
+\]
+since $5d-i-j=4d-2i\ge0$. Both quantities compared are nonnegative.
+\end{proof}
+A leaf edge crosses the first cut, between degree one and all larger
+degrees. An edge in $\partial H$ crosses the second cut. Edges crossing both
+have degree difference at least two. No two leaves are adjacent in our
+connected graphs. Thus Lemma~\ref{edge} gives $\sum p_{d_ud_v}\ge(a+c)p$.
+
+\begin{lemma}\label{cut}
+Under the hypotheses of Theorem~\ref{main}, $a+c\ge C$.
+\end{lemma}
+\begin{proof}
+Only $C>0$ requires proof. Then $n>2k-2$, including $k=2$ since $n\ge4$.
+Hence $2n<2|E|=2n+2(k-1)<3n$, so $H$ is a nonempty proper subset and $c\ge1$. Set $h=|H|$
+and $e=|E(G[H])|$. Counting excess degree and then incidences gives
+\[
+ \sum_{v\in H}(d_v-2)=2(k-1)+a,\quad
+ h\le2(k-1)+a,\quad c+2e=2h+2(k-1)+a .
+\]
+Hence $a+c$ is positive and even. This gives the result for $k\ge3$.
+If $k=2$, a failure would force $a+c=2$ and $a\le1$. Simplicity gives
+$c\ge2h+2+a-h(h-1)$. For $a=0$ we have $1\le h\le2$ and $c\ge4$.
+For $a=1$ we have $1\le h\le3$ and $c\ge3$, again a contradiction.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Combine \eqref{split} and the two lemmas. In the open interval $t,p>0$,
+so equality forces $D=0$ and $c=C$. These conditions suffice, since the
+only unequal endpoint degrees are two and three. At $t=2$ every $p_{ij}$
+vanishes. At $t=0$ the sum is $\sum_{r\ge1}|\partial\{v:d_v>r\}|$.
+For $C>0$ the first two terms total $a+c$. All later terms vanish
+exactly when $\Delta\le3$, since a vertex of degree at least four and
+one of degree at most three force a nonempty third cut by connectivity. For $C=0$ a zero sum means
+regularity, and the average degree is three.
+
+For $k=2$ take three internally disjoint paths of lengths $1,2,n-2$
+with common ends. At $n=4$ the only possible graph up to isomorphism is
+$K_4-e$, with $c=4$. For $k\ge3$ the number $2k-2$ is even and at least
+four. Add the perfect matching of opposite vertices to a cycle of this order.
+This gives a simple connected cubic graph at the boundary. For larger $n$,
+insert all $n-(2k-2)$ new vertices on a single edge, giving $c=2$.
+\end{proof}
+
+
+\section{The unrestricted minimum above the threshold}
+Set $s=2(k-1)$, $b=n-s$ and $C_+=\min(3s,2b)$. When all degrees are two
+or three the degree sum forces $n_3=s$ and $n_2=b$. Then $c=m_{23}$.
+
+\begin{theorem}\label{right}
+For $\lambda>2$, over all connected simple graphs in the stated order
+range, the minimum equals
+\[
+           \boxed{\ (2n+5(k-1))t+C_+p\ } .
+\]
+Equality holds exactly when every degree is two or three and $m_{23}=C_+$.
+In particular the boundary $b=0$ permits precisely cubic graphs.
+\end{theorem}
+\begin{proof}
+Let $m=m_{23}$ and $L=\sum_{d\ge4}(d-3)n_d$. Counting degrees gives
+\[
+ n_3=s+a-\sum_{d\ge4}(d-2)n_d,\qquad n_2=b-2a+L.
+\]
+Counting the ends of the $23$ edges separately in each class yields
+\begin{equation}\label{cap}
+ m\le\min(3n_3,2n_2)\le\min(3s+3a,2b+2L)\le C_++3a+2L .
+\end{equation}
+Normalize the reduction from the linear edge weight by setting
+\[
+ \delta_{ij}=\frac{i+j}{2}-\frac{w_{ij}}{t},\qquad
+ R=\sum_{uv\in E}\delta_{d_ud_v},\qquad
+ \rho=\delta_{23}=-p/t=\tfrac52-\sqrt{6+1/t^2}.
+\]
+Since $t>2$ and $\sqrt6>39/16$, we have $0<\rho<1/16$.
+By \eqref{split}, $\EU_\lambda/t=2n+5(k-1)+D-R$.
+For $i\le j$,
+\[
+ 0\le\delta_{ij}\le (i+j)/2-\sqrt{ij}=(\sqrt j-\sqrt i)^2/2 .
+\]
+Equal degrees contribute zero. Count $23$ edges at their exact cost $\rho$.
+For a leaf edge, assign up to $1/2$ to the leaf and any remainder to
+the other end. There is no remainder for $j\le4$, since $\sqrt j\ge j/2$.
+Assign each remaining unequal edge to its larger end.
+Thus a vertex of degree $d\ge4$ receives at most
+\[
+ B_d=\max\{d/2-\sqrt d,\ (d+2)/2-\sqrt{2d}\}
+\]
+per incident edge. The first term bounds the leaf remainder and the second
+uses the smallest possible nonleaf degree, two. The first term is nonnegative.
+
+For every real $d\ge4$ we claim that
+\begin{equation}\label{large}
+ dB_d< (d-2)(d-3)/2-(d-3)/8 .
+\end{equation}
+Indeed the two comparisons reduce to $8d\sqrt d>21d-27$ and
+$8d\sqrt{2d}>29d-27$. Both sides are positive. With $x=d-4\ge0$ the
+differences of their squares are
+\[
+\begin{aligned}
+ 64d^3-(21d-27)^2 &=64x^3+327x^2+678x+847,\\
+ 128d^3-(29d-27)^2&=128x^3+695x^2+982x+271.
+\end{aligned}
+\]
+Both are positive. Since $D=a+\sum_{d\ge4}n_d(d-2)(d-3)/2$,
+summing and using \eqref{cap} now gives
+\[
+\begin{aligned}
+ R&\le a/2+m\rho +D-a-L/8\\
+  &\le D+C_+\rho-(1/2-3\rho)a-(1/8-2\rho)L .
+\end{aligned}
+\]
+The two parenthesized coefficients are strictly positive. Thus $a+L>0$
+forces a value strictly above the stated bound. Otherwise $D=0$ and
+$R=m\rho$, giving equality precisely at $m=C_+$.
+
+For attainment when $k\ge3$, start with the cubic graph in the proof of
+Theorem~\ref{main}. Subdivide $\min(b,3s/2)$ distinct edges once and insert
+any remaining vertices on one of the subdivided paths. This preserves
+$k$. Each original edge that was subdivided contributes exactly two edges
+of type $23$, giving $m=C_+$. If $k=2$ and $n=4$, use $K_4-e$. For $k=2$
+and $n\ge5$, use three internally disjoint paths of lengths $2,2,n-3$
+with common ends. All six incidences at the two trivalent ends meet
+degree-two vertices.
+\end{proof}
+
+For $k=2$ and $n\ge5$ the trivalent vertices of a minimizer are adjacent
+for $-2<\lambda<2$ and nonadjacent for $\lambda>2$. At $\lambda=2$ both
+placements minimize. For instance at $n=5$ the two sides are represented
+by two cycles sharing an edge and by $K_{2,3}$, respectively.
+For $k\ge3$ the two optimal counts coincide if $b=0$ or $1$.
+They also coincide at $k=2,n=4$.
+No claim is made for the denser range $n<2k-2$.
+
+\section{A fixed figure-eight core}
+For the rest of the paper a chemical graph has $\Delta\le4$.
+We now restrict to chemical bicyclic graphs.
+Fix $q\ge3$. Require the graph left by iteratively removing leaves to be
+a triangle and a $q$-cycle meeting only at their common center.
+Denote this core by $F(3,q)$. Let
+$r=n-q-2\ge4$. Consider two constructions at the noncentral triangle
+vertices. In $A$, attach one path at each, of lengths $2$ and $r-2$.
+In $B$, attach a single path of length $r$ at one of them.
+
+\begin{theorem}\label{petal}
+On this fixed core, $A$ attains the minimum for $-2\le\lambda\le-142/73$
+and $B$ for $-142/73\le\lambda\le2$. Their values agree at $-2$ and
+$-142/73$. The difference $\EU_\lambda(B)-\EU_\lambda(A)$ is
+\[
+              \sqrt{1+2t^2}+t-\sqrt{1+12t^2}.
+\]
+\end{theorem}
+\noindent
+The two constructions exchange strict order already at $n=9$ with two triangles.
+This restriction on the core is essential. With only the order fixed,
+Theorem~\ref{main} gives a single minimizing degree-pair vector throughout
+the open interval.
+
+\subsection*{Proof for the prescribed core}
+Here $0\le t\le2$. The letters $L$ and $s$ have local meanings. We use
+\[
+ p_{12}\ge p_{23}\ge p_{34},\quad
+ p_{24}=2p_{12},\quad p_{12}-p_{23}\le t .
+\]
+The first inequality follows by rationalizing $p_{i,i+1}$, whose numerator
+is $1-t^2/4$ and whose denominator is nondecreasing with $i$. The last follows
+from $w_{12}\le w_{23}$. Also $p_{13}\ge p_{12}+p_{23}$ and
+$p_{14}\ge p_{12}+p_{23}$. To see this, write
+$w_{ij}=\|(i-j)\sqrt{1-t^2/4},(i+j)t/2\|_2$.
+For fixed $i$ the function $j\mapsto p_{ij}$ is convex, vanishes at
+$i$ and is nonnegative. Consequently $p_{14}\ge p_{13}\ge2p_{12}$.
+
+\begin{proof}[Proof of Theorem~\ref{petal}]
+The center has degree four and cannot support further edges.
+Subtract the common term $(2n+6)t$ from \eqref{split}, accounting for
+the center's contribution to $D$. All remaining charges are nonnegative.
+Set $L=t+p_{12}+p_{23}$. Each leaf costs at least $L$, including its
+$t$ term. Follow the leaf towards the first vertex of degree at least
+three. If there is an intermediate degree-two vertex, the first and last
+edges pay $p_{12}$ and at least $p_{23}$. A direct edge pays at least
+their sum by the inequalities above. These segments are edge-disjoint
+and use no cycle edges.
+
+An undecorated cycle costs $C_0=2p_{24}$. On a decorated cycle let $s$
+count the edges leaving the cycle into attached trees. Each yields at
+least one leaf. If $s=1$ there is one trivalent attachment vertex.
+The cycle costs at least $p_{24}+p_{34}+p_{23}$ on its own, with equality
+for a neighbor of the center. For a non-neighbor its cost is
+$2p_{24}+2p_{23}$. Thus the decorated total is at least
+$B_0=L+p_{24}+p_{34}+p_{23}$.
+
+For $s\ge2$ the total is at least $A_0=2L+2p_{34}$. Indeed, if $s=2$
+and the two roots are distinct, both edges incident with the center
+cost at least $p_{34}$. If both attachments use one root of degree
+four, all other vertices on that cycle except the center have degree two.
+Even if the root and center are adjacent, the remaining cycle edge at
+each has type $24$. The two edges are distinct even on a triangle, where
+they share their degree-two end. If the root and center are nonadjacent there
+are four such edges. Also the quartic root contributes an extra $t$ to
+the degree term. For $s\ge3$, use $L\ge2p_{34}$.
+Both $A_0$ and $B_0$ are at least $C_0$ since $p_{12}-p_{23}\le t$.
+At least one cycle is decorated, so the lower bound on the remaining
+cost is $C_0+\min(A_0,B_0)$. The two constructions realize these options.
+
+The difference $B_0-A_0$ simplifies to the stated expression.
+Write $u=\sqrt{1+2t^2}$ and $v=\sqrt{1+12t^2}$. Then
+\[
+          (u+t-v)(u+t+v)(2u+9t)=t(4-73t^2).
+\]
+The two latter factors are positive, which proves the claim.
+\end{proof}
+
+
+\section{Verification and scope}
+The proofs of Theorems~\ref{main}, \ref{right} and \ref{petal} are analytic.
+The appendices give a separate computer-assisted argument for maxima.
+For a connected chemical bicyclic graph, delete leaves successively and
+suppress degree-two vertices in the resulting core. The sum of degrees
+minus two per vertex is two, so the resulting multigraph has one quartic
+vertex or two trivalent vertices. In the first case it consists of two
+loops. In the second case the vertices are joined by three links or by
+one link with a loop at each end. Expanding these links gives the three
+core types below. Loops expand to length at least three and at most one
+link in each parallel class may have length one.
+
+For a fixed order and boundary degrees, a state stores vectors counting
+the nine possible degree pairs other than $11$. To attach a rooted tree
+of size $m$ at a vertex of final degree $i$, choose the root degree $j$,
+count an edge of type $ij$ and distribute $m-1$ vertices among $j-1$
+nonempty child trees. Each child sees parent degree $j$. The leaf case
+is $m=j=1$. Along a core path a vertex of final degree $j$ receives $j-2$
+such trees. At a branch vertex of core degree $e$ it receives $j-e$.
+Order and vector contributions add, with every branch vertex counted
+once. Removing the core edges recovers precisely these attached trees.
+
+Within a state, functions that agree identically need one representative.
+A strict comparison permits pruning only if it holds on the entire open
+interval and is weak at both endpoints. Adding any compatible remainder
+preserves the comparison. Integer enclosures for the functions and their
+derivatives isolate crossings of the surviving functions. Appendix~\ref{appB}
+describes the sign tests. The supplementary files include the candidate
+vectors and rational root brackets.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Conditions, $5\le n\le35$ & Cases & Min.\ changes & Max.\ changes\\
+\midrule
+Order only &31&0&42\\
+Three path lengths, theta &12,343&0&2,361\\
+Both cycle lengths, figure eight &2,856&378&820\\
+Cycles and joining path, dumbbell &21,760&0&2,410\\
+\bottomrule
+\end{tabular}
+\end{center}
+A change counts a switch of optimal value functions in the interior of
+$[-2,2]$. Multiple switches in one case count separately. Class totals
+overlap when constraints are relaxed. All 378 figure-eight minimum switches
+are accounted for by Theorem~\ref{petal}. Its formulas permit
+$\sum_{q=3}^{29}(30-q)=378$ choices of $(q,n)$ through order 35.
+
+A separate computation at $6\le n\le24$ for chemical tricyclic graphs
+with order fixed found 29 maximum changes and no minimum change.
+Its largest transition parameter was about $-1.36809762154$.
+The corresponding largest bicyclic maximum change with only the order
+fixed was at $n=7$, near $-1.10813269749$. These are finite comparisons.
+
+\paragraph{Formal verification.}
+In Lean 4.36.0, \texttt{P8.theorem1} and \texttt{P8.theorem4} start from
+a connected simple graph on $\mathrm{Fin}\,n$, the order conditions,
+$|E|+1=n+k$ and the respective parameter ranges. They prove the lower
+bounds and the equivalences for equality. Each edge is counted in both
+orientations with factor $1/2$. The proof includes positivity and parity
+for the relevant cuts, the two endpoints, the incidence bound
+\eqref{cap} and the uniform estimate \eqref{large}.
+The constructions attaining the bounds are proved on paper.
+An independent script builds and checks both witnesses for each admissible
+$(k,n)$ with $2\le k\le50$ and $n\le250$.
+
+For $q=3$ and all $r\ge4$ Lean also checks the two explicit graphs in
+Theorem~\ref{petal}, their cost difference and the exact sign reversal.
+The comparison over all attachments for arbitrary $q$, the enumeration
+and the interval certificates are outside Lean.
+
+\paragraph{Open problem.}
+For fixed $k\ge2$ and $n$, among chemical graphs with these parameters,
+does either extremal value change its optimizing degree-pair function at
+some $\lambda\in(-1,0)$? Does such a change occur with a prescribed
+$2$-core? Here a change means that distinct functions exchange strict
+optimality on the two sides, excluding isolated ties without a switch.
+Appendix~\ref{appB} gives a family with a maximum change at
+$-1.000350479302219611\ldots$, still strictly below $-1$.
+The finite tricyclic data do not settle this question.
+
+\section*{Declarations}
+\noindent\textbf{Data and code availability.} All Lean sources, search and
+verification programs, candidate vectors, root brackets, result tables and
+reproduction instructions are publicly available at
+\url{https://github.com/aaddbda/variable-euler-sombor-multicyclic-lean}
+(and included in the supplementary archive).
+
+\noindent\textbf{Funding.} This work received no external funding.
+
+\noindent\textbf{Competing interests.} The author declares no competing interests.
+
+\noindent\textbf{AI assistance.} The author used AI tools for mathematical exploration,
+drafting and editing, literature searches, implementation, testing and Lean
+proof development. The author verified all statements and takes full
+responsibility for the mathematical content.
+
+\input{Upper}
+\clearpage
+{\small\raggedright\bibliographystyle{plain}\bibliography{sources}}
+\end{document}

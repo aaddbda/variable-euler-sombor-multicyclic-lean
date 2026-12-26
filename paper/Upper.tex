@@ -1,0 +1,138 @@
+
+\clearpage
+\appendix
+\section{Chemical bicyclic maxima with order fixed}\label{appA}
+Throughout both appendices $k=2$, $\Delta\le4$ and $0\le t\le2$.
+The small-order maxima below are functions of $t=\sqrt{\lambda+2}$.
+Let $\eta$ be the unique interior crossing of the last two expressions,
+in the $\lambda$ coordinate, with
+$\eta\approx-1.10813269748943$.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$n$ & Parameter range & Maximum value\\
+\midrule
+4 & $[-2,2]$ & $4w_{23}+w_{33}$\\
+5 & $[-2,2]$ & $w_{14}+2w_{23}+2w_{24}+w_{34}$\\
+6 & $[-2,2]$ & $2w_{14}+4w_{24}+w_{44}$\\
+7 & $[-2,\eta]$ & $2w_{14}+6w_{24}$\\
+7 & $[\eta,2]$ & $3w_{14}+w_{23}+w_{24}+2w_{34}+w_{44}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the four orders the NetworkX graph atlas contains $1,5,17,56$ isomorphism classes respectively.
+The script \texttt{small\_max.py} compares the distinct weight
+functions by root isolation, with a separate check at both endpoints.
+For $n\ge8$ we use the following loss calculation, with scalar checks in
+\texttt{lemmas.py}.
+\par Put $x=n_2$, $y=n_3$, $z=x+2y$ and $h=n_4$. Then $3h=n+2-z$ and
+$n_1=2h+y-2$. Define
+\[
+\begin{aligned}
+ P_{ij}&=w_{i4}+w_{j4}-w_{ij}-w_{44},\\
+ U&=2(w_{14}+2w_{44})/3-2w_{24},\\
+ V&=(w_{14}+8w_{44})/3-3w_{34},\qquad R=V-2U .
+\end{aligned}
+\]
+Summing over endpoint incidences gives
+\[
+ \EU_\lambda=\frac{2n-2}{3}w_{14}+\frac{n+5}{3}w_{44}
+   -\underbrace{\left(zU+yR+\sum_{i\le j<4}m_{ij}P_{ij}\right)}_{\mathcal L}.
+\]
+Here $m_{ij}$ counts edges of type $ij$. Let $\alpha,\beta,\gamma$ be the
+unique interior zeros in $t$ of $3U+P_{22},U,R$, respectively. Their
+$\lambda$ coordinates are approximately $-1.944304075,-1.695595497,
+-1.464739616$. The first two functions start negative and $R$ starts
+positive. All relevant $P_{ij}$ are nonnegative. No $11$ edge occurs.
+
+Here $r$ and $d$ are local residue parameters. They are independent of
+the earlier attachment count and vertex degrees.
+\begin{theorem}
+For $n\ge8$, let $r=3-(n\bmod4)$, $z_0=(n+5-3r)/4$ and $d=(n+2)\bmod3$. A minimum-loss
+choice is given by the following rows, with adjacent rows tied at a
+boundary where they differ.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Condition & $x$ & $y$ & edges with both degrees below four\\
+\midrule
+$t\le\alpha$ and $r=3$ & $z_0+3$ &0&one $22$\\
+$t\le\beta$ otherwise & $z_0$ &0&none\\
+$\beta\le t\le\gamma$ & $d$ &0&none\\
+$t\ge\gamma$ and $d=2$ &0&1&none\\
+$t\ge\gamma$ and $d<2$ & $d$ &0&none\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\newpage
+\noindent\textit{Realization.}
+For $y=0$ use $h$ vertices on a cycle plus a chord, then fill to degree
+four with leaves after subdividing $x$ distinct links once. In the first
+row subdivide $x-1$ links and add one more subdivision on a used link.
+For $h=3$ take a doubled cycle edge as the chord, subdividing that copy
+first. For $h=2$ use three parallel links before subdivision. The table
+supplies enough subdivisions to leave at most one direct link per pair.
+Indeed $h+1-x=r$ when $x=z_0$ and $h+1-(x-1)=0$ in the first row.
+For the residue rows $x\le2$ and $h\ge3$, with $x=1$ or $2$ if $h=3$.
+When $h=2$ all three links are subdivided.
+For $h\ge4$ use a genuine chord. For $y=1$ take a path on $h\ge3$ vertices,
+join a new vertex to three distinct path vertices, and fill the path
+vertices to degree four with leaves.
+
+
+\section{Proof of the maximum and a constrained crossing}\label{appB}
+For $\beta\le t\le2$ we have $U\ge0$ and $2V>U$. Minimize
+$xU+yV$ under $x+2y\equiv d\pmod3$. Removing three equal items, or one
+of each, leaves the choices in the last three rows, since two $y$ items
+cost more than one $x$. Their penalties vanish.
+
+For $t\le\beta$, $U\le0$ and $R>0$. If $z\le z_0$, the loss is at least
+$z_0U$. Otherwise $z=z_0+3j$ for $j\ge1$. If $b$ counts edges below degree
+four at both ends, then $m_{44}=r-4j+b$, so $b\ge4j-r$.
+Write $a=P_{22}$, $s=P_{23}$ and $c=P_{33}$ locally. We have
+$P_{12}\ge a\ge s\ge c$ and $P_{13}\ge s$.
+For $j\ge2$ distribute $R/3$ to each incidence at a trivalent vertex.
+Each of the $b$ edges now costs at least
+$\min(a,s+R/3,c+2R/3)\ge-6U/5$.
+Since $b\ge5j/2$, this pays for $-3jU$.
+
+For $j=1$ and $b\ge2$, two edges and the term $yR$ cost at least
+$\min(2a,R+2s,2R+2c)\ge-3U$, according as $y=0,1$ or $y\ge2$.
+A single trivalent vertex cannot give a $33$ edge. Finally $b=1$
+requires $r=3$. Its corresponding lower bound
+$\min(a,R+s,2R+c)\ge\min(a,-3U)$ gives the first two rows.
+This proves the table.\hfill$\square$
+
+\paragraph{A family with a fixed crossing near $-1$.}
+For each $q\ge3$ prescribe the figure-eight core of Theorem~\ref{petal}
+and take $n=3q+3$. In this paragraph we determine the maximum only
+for $\beta\le t\le2$. Since $d=2$, two candidates suffice.
+One has $x=2,y=0$. Leave one noncentral degree-two vertex on each cycle,
+add one extra degree-four vertex off the core adjacent to a noncentral
+quartic vertex, and fill all vacant places with leaves. Its loss is $2U$.
+The other has $x=0,y=1$. All $q+2$ nonleaves must lie on the core, so the
+trivalent vertex has one leaf and two quartic neighbors. Its loss is
+$V+P_{13}$. Every other count choice has loss at least $2U$ by the
+residue argument. Indeed $2V>U\ge0$ gives $V>U/2\ge0$.
+Thus $(x,y)=(1,2)$ costs $U+2V>2U$ and $(0,4)$ costs $4V>2U$.
+Larger choices in each residue cost at least as much.
+
+The second index value minus the first is $w_{13}+2w_{34}+w_{44}-4w_{24}$.
+It has one zero, at $\lambda\approx-1.000350479302219611$, in the bracket
+$(-1.0004,-1.0003)$. Lean checks both strict signs. The interval check
+proves uniqueness and locates its $t$ coordinate above $\gamma$.
+The first candidate wins below the root in this interval and the second
+wins above it.
+
+\paragraph{Scalar certificates.}
+For each linear combination of radicals the checker encloses both the
+function and its derivative on dyadic intervals. Each derivative of
+$\sqrt{a+bt^2}$ is increasing for $a,b>0$. A box excluding zero is
+settled. A strictly monotone box is settled by its endpoint signs and,
+if needed, bisection. Remaining boxes are subdivided. At zero the checker
+also uses the derivative divided by $t$ when the linear term vanishes.
+Every bound uses integer square roots with outward rounding. The code
+stops on any unresolved interval. The maximum results use this computation
+in addition to the combinatorial arguments.
